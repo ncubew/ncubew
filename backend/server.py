@@ -52,7 +52,8 @@ async def get_products(category: Optional[str] = None):
     for product in products:
         # Map _id to id for frontend compatibility
         if '_id' in product:
-            product['id'] = product['_id']
+            product['id'] = str(product['_id'])
+            del product['_id']  # Remove _id to avoid validation errors
         if 'created_at' in product and isinstance(product['created_at'], str):
             product['created_at'] = datetime.fromisoformat(product['created_at'])
         if 'updated_at' in product and isinstance(product['updated_at'], str):
