@@ -140,7 +140,11 @@ def main():
     
     # Test single product if products exist
     if products and len(products) > 0:
-        tester.test_get_single_product(products[0]["id"])
+        product_id = products[0].get("id") or products[0].get("_id")
+        if product_id:
+            tester.test_get_single_product(product_id)
+        else:
+            print("⚠️  No product ID found for single product test")
     else:
         print("⚠️  No products found for single product test")
     
