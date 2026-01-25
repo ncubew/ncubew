@@ -96,6 +96,7 @@ class GloryGasAPITester:
             
         # Use first product for test order
         product = products[0]
+        product_id = product.get("id") or product.get("_id")
         order_data = {
             "customer": {
                 "name": "Test Customer",
@@ -104,7 +105,7 @@ class GloryGasAPITester:
             },
             "items": [
                 {
-                    "product_id": product["id"],
+                    "product_id": product_id,
                     "name": product["name"],
                     "price": product["price"],
                     "quantity": 1
