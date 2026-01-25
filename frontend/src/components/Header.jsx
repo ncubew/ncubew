@@ -10,13 +10,19 @@ export function Header({ cartItemsCount = 0 }) {
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-border/50 shadow-sm">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          <Link to="/" className="flex items-center space-x-2 hover-lift" data-testid="logo-link">
-            <div className="bg-forest-green rounded-full p-2">
-              <Flame className="h-6 w-6 text-white" />
+          <Link to="/" className="flex items-center space-x-3 hover-lift" data-testid="logo-link">
+            <div className="relative">
+              <div className="absolute inset-0 bg-gradient-to-br from-forest-green to-sage-green rounded-lg blur-sm opacity-60"></div>
+              <div className="relative bg-gradient-to-br from-forest-green to-dark-teal rounded-lg p-2.5 shadow-lg">
+                <Flame className="h-7 w-7 text-white" />
+              </div>
             </div>
-            <span className="text-xl sm:text-2xl font-heading font-bold text-forest-green tracking-tight">
-              Glory Gas
-            </span>
+            <div className="flex flex-col leading-tight">
+              <span className="text-2xl font-heading font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-forest-green to-dark-teal">
+                Glory Gas
+              </span>
+              <span className="text-xs font-body text-gray-600 tracking-wide -mt-1">& ACCESSORIES</span>
+            </div>
           </Link>
 
           <nav className="hidden md:flex items-center space-x-1">
