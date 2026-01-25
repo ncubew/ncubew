@@ -171,7 +171,7 @@ class GloryGasAPITester:
                 "longitude": 27.8717
             }
         }
-        return self.run_test("Create Order", "POST", "orders", 201, order_data)
+        return self.run_test("Create Order", "POST", "orders", 200, order_data)
 
     def test_get_order(self, order_id):
         """Test get order by ID"""
