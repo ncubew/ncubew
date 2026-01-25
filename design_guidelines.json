@@ -1,0 +1,145 @@
+{
+  "identity": {
+    "persona": "E1: The Anti-AI Designer",
+    "mission": "Create a friendly, approachable, and trustworthy utility brand that breaks the boring 'gas company' mold.",
+    "principles": [
+      "Fusion over Imitation: Mix utility reliability with eco-friendly warmth.",
+      "Emotion First: Safety, Warmth, and Ease.",
+      "Content is King: Clear pricing, easy delivery check.",
+      "Zoom In: High-quality product visuals.",
+      "Negative Space: Clean layouts to reduce cognitive load."
+    ]
+  },
+  "theme": {
+    "mode": "light",
+    "strategy": "Light mode primarily for trust and clarity. Dark mode available but secondary.",
+    "radius": "0.75rem"
+  },
+  "colors": {
+    "primary": {
+      "name": "Forest Green",
+      "hex": "#228B22",
+      "usage": "Primary buttons, active states, key branding elements."
+    },
+    "secondary": {
+      "name": "Sage Green",
+      "hex": "#8FBC8F",
+      "usage": "Backgrounds, secondary buttons, cards."
+    },
+    "accent": {
+      "name": "Mint Green",
+      "hex": "#98FB98",
+      "usage": "Success states, highlights, decorative elements."
+    },
+    "neutral": {
+      "name": "Off-White",
+      "hex": "#F5F5F5",
+      "usage": "Page backgrounds, subtle borders."
+    },
+    "dark": {
+      "name": "Dark Teal",
+      "hex": "#008080",
+      "usage": "Text, footers, strong navigation elements."
+    },
+    "warning": {
+      "name": "Gas Flame Orange",
+      "hex": "#FF8C00",
+      "usage": "Alerts, 'Hot' deals, urgent notifications."
+    }
+  },
+  "typography": {
+    "headings": {
+      "font": "Manrope",
+      "weights": ["600", "700", "800"],
+      "tracking": "-0.02em",
+      "usage": "All section titles, hero text, product names."
+    },
+    "body": {
+      "font": "Public Sans",
+      "weights": ["400", "500"],
+      "usage": "Paragraphs, descriptions, UI labels."
+    },
+    "mono": {
+      "font": "JetBrains Mono",
+      "usage": "Order IDs, technical specs, pricing."
+    }
+  },
+  "layout": {
+    "spacing_scale": "Generous (2x standard)",
+    "container_padding": "p-6 md:p-12",
+    "grid_system": {
+      "marketing": "Bento Grid (Asymmetric)",
+      "shop": "Responsive Card Grid (2-4 columns)",
+      "dashboard": "Dense Data Grid"
+    }
+  },
+  "components": {
+    "library": "shadcn/ui",
+    "customization": {
+      "radius": "rounded-xl",
+      "shadows": "shadow-md hover:shadow-lg transition-all",
+      "borders": "border-border/50"
+    },
+    "specifics": {
+      "buttons": "Pill-shaped or soft rounded. Primary: Forest Green. Secondary: Sage Green.",
+      "cards": "Clean white bg with subtle border and soft shadow. Hover lift effect.",
+      "inputs": "Large touch targets, clear focus rings (Mint Green)."
+    }
+  },
+  "images": {
+    "hero": {
+      "url": "https://images.pexels.com/photos/5082870/pexels-photo-5082870.jpeg",
+      "alt": "Happy family cooking in a warm kitchen",
+      "category": "marketing"
+    },
+    "delivery": {
+      "url": "https://images.unsplash.com/photo-1616432043562-3671ea2e5242?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODB8MHwxfHNlYXJjaHwxfHxkZWxpdmVyeSUyMHRydWNrfGVufDB8fHx8MTc2OTM1MDQzOHww&ixlib=rb-4.1.0&q=85",
+      "alt": "Delivery truck ready for dispatch",
+      "category": "marketing"
+    },
+    "products": {
+      "gas_cylinder_9kg": {
+        "url": "https://images.unsplash.com/photo-1644217209694-5ca176114adb?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MTN8MHwxfHNlYXJjaHwxfHxMUEclMjBnYXMlMjBjeWxpbmRlciUyMDlrZ3xlbnwwfHx8fDE3NjkzNTA0MTF8MA&ixlib=rb-4.1.0&q=85",
+        "alt": "9KG LPG Gas Cylinder"
+      },
+      "gas_cylinder_19kg": {
+        "url": "https://images.unsplash.com/photo-1644217209694-5ca176114adb?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjh8MHwxfHNlYXJjaHwxfHxMUEclMjBnYXMlMjBjeWxpbmRlciUyMDE5a2d8ZW58MHx8fHwxNzY5MzUwNDEzfDA&ixlib=rb-4.1.0&q=85",
+        "alt": "19KG LPG Gas Cylinder"
+      },
+      "gas_cylinder_48kg": {
+        "url": "https://images.unsplash.com/photo-1725916631310-4d7cdf815079?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MTN8MHwxfHNlYXJjaHwxfHxMUEclMjBnYXMlMjBjeWxpbmRlciUyMDQ4a2d8ZW58MHx8fHwxNzY5MzUwNDE1fDA&ixlib=rb-4.1.0&q=85",
+        "alt": "48KG Industrial Gas Cylinder"
+      },
+      "gas_stove": {
+        "url": "https://images.unsplash.com/photo-1631947419845-35c302249599?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MDV8MHwxfHNlYXJjaHwxfHxnYXMlMjBzdG92ZSUyMDIlMjBidXJuZXJ8ZW58MHx8fHwxNzY5MzUwNDE3fDA&ixlib=rb-4.1.0&q=85",
+        "alt": "2-Plate Gas Stove"
+      },
+      "firewood": {
+        "url": "https://images.unsplash.com/photo-1614345661083-dc131fd8a798?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzd8MHwxfHNlYXJjaHwxfHxiYWclMjBvZiUyMGZpcmV3b29kfGVufDB8fHx8MTc2OTM1MDQzNHww&ixlib=rb-4.1.0&q=85",
+        "alt": "Premium Firewood"
+      }
+    },
+    "branding": {
+      "logo_icon": "https://images.unsplash.com/photo-1668904049172-2b62946a7008?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODl8MHwxfHNlYXJjaHwxfHxnYXMlMjBzdG92ZSUyMDIlMjBidXJuZXJ8ZW58MHx8fHwxNzY5MzUwNDE3fDA&ixlib=rb-4.1.0&q=85",
+      "placeholder": "https://images.unsplash.com/photo-1628191012047-e789922abfdf?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzl8MHwxfHNlYXJjaHwxfHxoYXBweSUyMGZhbWlseSUyMGNvb2tpbmclMjBraXRjaGVufGVufDB8fHx8MTc2OTM1MDQzNnww&ixlib=rb-4.1.0&q=85"
+    }
+  },
+  "motion": {
+    "transitions": "transition-all duration-300 ease-out",
+    "hover": "hover:-translate-y-1 hover:shadow-lg",
+    "entrance": "animate-in fade-in slide-in-from-bottom-4 duration-500"
+  },
+  "accessibility": {
+    "contrast": "Ensure 4.5:1 for text. Use Dark Teal on Sage Green for best results.",
+    "focus": "Ring-2 ring-offset-2 ring-mint-500",
+    "aria": "All interactive elements must have aria-labels."
+  },
+  "universal_guidelines": [
+    "Do not use generic gradients. Use solid colors or subtle noise textures.",
+    "Avoid 'AI Slop' - no generic centered layouts. Use asymmetry.",
+    "Micro-interactions are mandatory for all buttons and cards.",
+    "Use 'sonner' for toasts.",
+    "Use 'lucide-react' for icons.",
+    "Data-testid attributes are mandatory for all interactive elements."
+  ]
+}
