@@ -25,8 +25,8 @@ mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
-app = FastAPI(title=\"Glory Gas & Accessories API\")
-api_router = APIRouter(prefix=\"/api\")
+app = FastAPI(title="Glory Gas & Accessories API")
+api_router = APIRouter(prefix="/api")
 
 yoco_service = YocoPaymentService()
 
