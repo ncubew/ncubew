@@ -79,14 +79,66 @@ class GloryGasAPITester:
     def test_validate_delivery_valid(self):
         """Test delivery validation with valid coordinates (within 10KM of Roodepoort)"""
         # Coordinates close to Roodepoort (within 10KM)
-        data = {"latitude": -26.1625, "longitude": 27.8717}
-        return self.run_test("Validate Delivery (Valid)", "POST", "validate-delivery", 200, data)
+        url = f"{self.base_url}/validate-delivery?latitude=-26.1625&longitude=27.8717"
+        
+        self.tests_run += 1
+        print(f"\n🔍 Testing Validate Delivery (Valid)...")
+        print(f"   URL: {url}")
+        
+        try:
+            response = requests.post(url, timeout=10)
+            success = response.status_code == 200
+            if success:
+                self.tests_passed += 1
+                print(f"✅ Passed - Status: {response.status_code}")
+                self.test_results.append({"test": "Validate Delivery (Valid)", "status": "PASSED", "response_code": response.status_code})
+            else:
+                print(f"❌ Failed - Expected 200, got {response.status_code}")
+                print(f"   Response: {response.text[:200]}...")
+                self.test_results.append({"test": "Validate Delivery (Valid)", "status": "FAILED", "expected": 200, "actual": response.status_code, "response": response.text[:200]})
+            
+            try:
+                response_data = response.json() if response.content else {}
+            except:
+                response_data = {}
+                
+            return success, response_data
+        except Exception as e:
+            print(f"❌ Failed - Error: {str(e)}")
+            self.test_results.append({"test": "Validate Delivery (Valid)", "status": "ERROR", "error": str(e)})
+            return False, {}
 
     def test_validate_delivery_invalid(self):
         """Test delivery validation with invalid coordinates (outside 10KM)"""
         # Coordinates far from Roodepoort (outside 10KM)
-        data = {"latitude": -26.2500, "longitude": 28.0000}
-        return self.run_test("Validate Delivery (Invalid)", "POST", "validate-delivery", 200, data)
+        url = f"{self.base_url}/validate-delivery?latitude=-26.2500&longitude=28.0000"
+        
+        self.tests_run += 1
+        print(f"\n🔍 Testing Validate Delivery (Invalid)...")
+        print(f"   URL: {url}")
+        
+        try:
+            response = requests.post(url, timeout=10)
+            success = response.status_code == 200
+            if success:
+                self.tests_passed += 1
+                print(f"✅ Passed - Status: {response.status_code}")
+                self.test_results.append({"test": "Validate Delivery (Invalid)", "status": "PASSED", "response_code": response.status_code})
+            else:
+                print(f"❌ Failed - Expected 200, got {response.status_code}")
+                print(f"   Response: {response.text[:200]}...")
+                self.test_results.append({"test": "Validate Delivery (Invalid)", "status": "FAILED", "expected": 200, "actual": response.status_code, "response": response.text[:200]})
+            
+            try:
+                response_data = response.json() if response.content else {}
+            except:
+                response_data = {}
+                
+            return success, response_data
+        except Exception as e:
+            print(f"❌ Failed - Error: {str(e)}")
+            self.test_results.append({"test": "Validate Delivery (Invalid)", "status": "ERROR", "error": str(e)})
+            return False, {}
 
     def test_create_order(self, products):
         """Test order creation"""
