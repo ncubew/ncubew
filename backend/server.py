@@ -74,9 +74,12 @@ async def get_product(product_id: str):
         raise HTTPException(status_code=404, detail="Product not found")
     
     # Convert MongoDB document to dict and rename _id to id
-    product_dict = dict(product)
-    if '_id' in product_dict:
-        product_dict['id'] = product_dict.pop('_id')
+    product_dict = {}
+    for key, value in product.items():
+        if key == '_id':
+            product_dict['id'] = str(value) if isinstance(value, ObjectId) else value
+        else:
+            product_dict[key] = value
         
     if 'created_at' in product_dict and isinstance(product_dict['created_at'], str):
         product_dict['created_at'] = datetime.fromisoformat(product_dict['created_at'])
