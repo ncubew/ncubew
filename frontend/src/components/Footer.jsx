@@ -8,11 +8,17 @@ export function Footer() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div>
-            <div className="flex items-center space-x-2 mb-4">
-              <div className="bg-forest-green rounded-full p-2">
-                <Flame className="h-6 w-6 text-white" />
+            <div className="flex items-center space-x-3 mb-4">
+              <div className="relative">
+                <div className="absolute inset-0 bg-gradient-to-br from-mint-green to-sage-green rounded-lg blur-sm opacity-60"></div>
+                <div className="relative bg-gradient-to-br from-sage-green to-mint-green rounded-lg p-2.5 shadow-lg">
+                  <Flame className="h-6 w-6 text-dark-teal" />
+                </div>
               </div>
-              <span className="text-xl font-heading font-bold">Glory Gas</span>
+              <div className="flex flex-col leading-tight">
+                <span className="text-xl font-heading font-extrabold text-white">Glory Gas</span>
+                <span className="text-xs font-body text-white/70 tracking-wide -mt-1">& ACCESSORIES</span>
+              </div>
             </div>
             <p className="text-sm text-white/80">
               Your trusted partner for LPG gas cylinders and accessories in Roodepoort.
