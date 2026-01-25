@@ -31,10 +31,12 @@
 
 @layer base {
   * {
-    border-color: hsl(var(--border));
+    border-color: hsl(0, 0%, 89.8%);
   }
   body {
-    @apply bg-background text-foreground font-body;
+    background-color: hsl(0, 0%, 96%);
+    color: hsl(180, 100%, 25%);
+    @apply font-body;
   }
   h1, h2, h3, h4, h5, h6 {
     @apply font-heading;
