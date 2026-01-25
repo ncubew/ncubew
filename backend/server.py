@@ -48,8 +48,14 @@ async def root():
 @api_router.get("/products", response_model=List[Product])
 async def get_products(category: Optional[str] = None):
     query = {} if not category else {"category": category}
-    products = await db.products.find(query, {"_id": 0}).to_list(1000)
+    products = await db.products.find(query).to_list(1000)
     for product in products:
+        # MongoDB stores the id field as _id, so we need to map it back
+        if '_id' in product and 'id' not in product:
+            product['id'] = product['_id']
+        # Remove the MongoDB _id field to avoid conflicts
+        if '_id' in product:
+            del product['_id']
         if 'created_at' in product and isinstance(product['created_at'], str):
             product['created_at'] = datetime.fromisoformat(product['created_at'])
         if 'updated_at' in product and isinstance(product['updated_at'], str):
