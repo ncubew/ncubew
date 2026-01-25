@@ -58,13 +58,9 @@ async def get_products(category: Optional[str] = None):
 
 @api_router.get("/products/{product_id}", response_model=Product)
 async def get_product(product_id: str):
-    product = await db.products.find_one({"_id": product_id})
+    product = await db.products.find_one({"id": product_id}, {"_id": 0})
     if not product:
         raise HTTPException(status_code=404, detail="Product not found")
-    # Map _id to id for frontend compatibility
-    if '_id' in product:
-        product['id'] = str(product['_id'])
-        del product['_id']  # Remove _id to avoid validation errors
     if 'created_at' in product and isinstance(product['created_at'], str):
         product['created_at'] = datetime.fromisoformat(product['created_at'])
     if 'updated_at' in product and isinstance(product['updated_at'], str):
