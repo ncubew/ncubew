@@ -62,25 +62,23 @@ async def get_products(category: Optional[str] = None):
         result.append(product_dict)
     return result
 
-@api_router.get("/products/{product_id}", response_model=Product)
+@api_router.get("/products/{product_id}")
 async def get_product(product_id: str):
     # Try to find by the id field (which MongoDB stores as _id)
     product = await db.products.find_one({"_id": product_id})
     if not product:
         raise HTTPException(status_code=404, detail="Product not found")
     
-    # MongoDB stores the id field as _id, so we need to map it back
-    if '_id' in product and 'id' not in product:
-        product['id'] = product['_id']
-    # Remove the MongoDB _id field to avoid conflicts
-    if '_id' in product:
-        del product['_id']
+    # Convert MongoDB document to dict and rename _id to id
+    product_dict = dict(product)
+    if '_id' in product_dict:
+        product_dict['id'] = product_dict.pop('_id')
         
-    if 'created_at' in product and isinstance(product['created_at'], str):
-        product['created_at'] = datetime.fromisoformat(product['created_at'])
-    if 'updated_at' in product and isinstance(product['updated_at'], str):
-        product['updated_at'] = datetime.fromisoformat(product['updated_at'])
-    return product
+    if 'created_at' in product_dict and isinstance(product_dict['created_at'], str):
+        product_dict['created_at'] = datetime.fromisoformat(product_dict['created_at'])
+    if 'updated_at' in product_dict and isinstance(product_dict['updated_at'], str):
+        product_dict['updated_at'] = datetime.fromisoformat(product_dict['updated_at'])
+    return product_dict
 
 @api_router.get("/categories")
 async def get_categories():
