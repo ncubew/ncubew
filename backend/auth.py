@@ -3,7 +3,7 @@ from typing import Optional
 from jose import JWTError, jwt
 from passlib.context import CryptContext
 from fastapi import Depends, HTTPException, status
-from fastapi.security import HTTPBearer, HTTPAuthCredentials
+from fastapi.security.http import HTTPBearer, HTTPAuthorizationCredentials as HTTPAuthCredentials
 import os
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
