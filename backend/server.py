@@ -48,12 +48,12 @@ async def root():
 @api_router.get("/products", response_model=List[Product])
 async def get_products(category: Optional[str] = None):
     query = {} if not category else {"category": category}
-    products = await db.products.find(query).to_list(1000)
+    products = await db.products.find(query, {"_id": 0}).to_list(1000)
     for product in products:
-        # Map _id to id for frontend compatibility
-        if '_id' in product:
-            product['id'] = str(product['_id'])
-            del product['_id']  # Remove _id to avoid validation errors
+        # Add id field using the _id value if it exists, otherwise generate one
+        if 'id' not in product:
+            # Use the string _id if available, otherwise create from ObjectId
+            product['id'] = product.get('_id', str(ObjectId()))
         if 'created_at' in product and isinstance(product['created_at'], str):
             product['created_at'] = datetime.fromisoformat(product['created_at'])
         if 'updated_at' in product and isinstance(product['updated_at'], str):
