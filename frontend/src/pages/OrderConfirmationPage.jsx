@@ -134,7 +134,7 @@ export function OrderConfirmationPage() {
               </h3>
               <ul className="space-y-2 text-gray-700 text-sm">
                 <li>• We'll contact you shortly to confirm your order and delivery time</li>
-                <li>• Delivery within our 10KM radius is free!</li>
+                <li>• We deliver for free within our 10KM radius. Fast, Reliable and Same Day service!</li>
                 <li>• Payment on delivery (cash or card accepted)</li>
                 <li>• Track your order status by contacting us on WhatsApp</li>
               </ul>

@@ -52,7 +52,7 @@ export function Footer() {
           <div>
             <h3 className="font-heading font-semibold mb-4">Delivery Area</h3>
             <p className="text-sm text-white/80 mb-4">
-              We deliver within a 10KM radius from our premises. Fast and reliable service!
+              We deliver for free within a 10KM radius from our premises. Fast, Reliable and Same Day service.
             </p>
             <a 
               href="https://wa.me/27783651028" 

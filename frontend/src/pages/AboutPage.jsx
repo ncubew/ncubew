@@ -38,7 +38,7 @@ export function AboutPage() {
                   </li>
                   <li className="flex items-start">
                     <span className="text-forest-green mr-2">✓</span>
-                    Free delivery within 10KM radius
+                    We deliver for free within 10KM radius. Fast, Reliable and Same Day service.
                   </li>
                   <li className="flex items-start">
                     <span className="text-forest-green mr-2">✓</span>

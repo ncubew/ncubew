@@ -116,7 +116,7 @@ export function ProductDetailPage({ onAddToCart }) {
                 </div>
                 <div className="flex items-center space-x-2 text-sm">
                   <Truck className="h-5 w-5 text-forest-green" />
-                  <span>Free delivery within 10KM radius</span>
+                  <span>We deliver for free within 10KM radius. Fast, Reliable and Same Day service.</span>
                 </div>
               </div>
 

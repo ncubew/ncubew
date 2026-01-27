@@ -9,12 +9,12 @@ export function ServicesPage() {
     {
       icon: Flame,
       title: 'Gas Refills & Exchanges',
-      description: 'Quick and convenient gas cylinder refills and exchanges for all sizes (9KG, 12KG, 14KG, 19KG, 48KG). Same-day delivery available within 10KM radius.',
+      description: 'Quick and convenient gas cylinder refills and exchanges for all sizes (9KG, 12KG, 14KG, 19KG, 48KG). We deliver for free within a 10KM radius. Fast, Reliable and Same Day service.',
       features: [
         'Fast turnaround time',
         'All cylinder sizes available',
         'Quality certified gas',
-        'Free delivery within 10KM'
+        'We deliver for free within 10KM',
       ]
     },
     {

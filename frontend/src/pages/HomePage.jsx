@@ -21,7 +21,7 @@ export function HomePage({ featuredProducts, onAddToCart }) {
     },
     {
       title: 'Reliable & Trusted Gas Supplier',
-      description: 'We deliver within 10KM radius to all surrounding areas from Roodepoort. Same-day delivery available!',
+      description: 'We deliver for free within a 10KM radius from our premises. Fast, Reliable and Same Day service.',
       image: 'https://images.pexels.com/photos/6937450/pexels-photo-6937450.jpeg?auto=compress&cs=tinysrgb&w=1920',
       buttons: [
         { text: 'View Products', primary: true, onClick: () => navigate('/products') }
@@ -50,7 +50,7 @@ export function HomePage({ featuredProducts, onAddToCart }) {
                   <Truck className="h-8 w-8 text-white" />
                 </div>
                 <h3 className="text-xl font-heading font-semibold mb-2">Same Day Delivery</h3>
-                <p className="text-gray-600">Fast and reliable delivery within 10KM radius from our premises</p>
+                <p className="text-gray-600">We deliver for free within a 10KM radius from our premises. Fast, Reliable and Same Day service.</p>
               </CardContent>
             </Card>
 
@@ -246,7 +246,7 @@ export function HomePage({ featuredProducts, onAddToCart }) {
             Need Gas Delivery Today?
           </h2>
           <p className="text-lg mb-8 max-w-2xl mx-auto text-white/90">
-            Contact us on WhatsApp for quick orders, instant quotes, and same-day delivery within 10KM
+            Contact us on WhatsApp for quick orders, instant quotes, and same-day delivery
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href="https://wa.me/27783651028" target="_blank" rel="noopener noreferrer">
