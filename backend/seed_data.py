@@ -23,7 +23,7 @@ async def seed_database():
             "price": 350.00,
             "stock": 50,
             "size": "9KG",
-            "image_url": "https://images.pexels.com/photos/35382734/pexels-photo-35382734.jpeg?auto=compress&w=400",
+            "image_url": "https://images.pexels.com/photos/35382734/pexels-photo-35382734.jpeg?auto=compress&cs=tinysrgb&w=600",
             "created_at": datetime.utcnow().isoformat(),
             "updated_at": datetime.utcnow().isoformat()
         },
@@ -35,7 +35,7 @@ async def seed_database():
             "price": 420.00,
             "stock": 40,
             "size": "12KG",
-            "image_url": "https://images.pexels.com/photos/35382734/pexels-photo-35382734.jpeg?auto=compress&w=400",
+            "image_url": "https://images.pexels.com/photos/35382734/pexels-photo-35382734.jpeg?auto=compress&cs=tinysrgb&w=600",
             "created_at": datetime.utcnow().isoformat(),
             "updated_at": datetime.utcnow().isoformat()
         },
@@ -47,7 +47,7 @@ async def seed_database():
             "price": 490.00,
             "stock": 35,
             "size": "14KG",
-            "image_url": "https://images.pexels.com/photos/29848733/pexels-photo-29848733.jpeg?auto=compress&w=400",
+            "image_url": "https://images.pexels.com/photos/29848733/pexels-photo-29848733.jpeg?auto=compress&cs=tinysrgb&w=600",
             "created_at": datetime.utcnow().isoformat(),
             "updated_at": datetime.utcnow().isoformat()
         },
@@ -59,7 +59,7 @@ async def seed_database():
             "price": 650.00,
             "stock": 30,
             "size": "19KG",
-            "image_url": "https://images.pexels.com/photos/35382734/pexels-photo-35382734.jpeg?auto=compress&w=400",
+            "image_url": "https://images.pexels.com/photos/29848733/pexels-photo-29848733.jpeg?auto=compress&cs=tinysrgb&w=600",
             "created_at": datetime.utcnow().isoformat(),
             "updated_at": datetime.utcnow().isoformat()
         },
@@ -71,7 +71,7 @@ async def seed_database():
             "price": 1450.00,
             "stock": 15,
             "size": "48KG",
-            "image_url": "https://images.pexels.com/photos/29848733/pexels-photo-29848733.jpeg?auto=compress&w=400",
+            "image_url": "https://images.pexels.com/photos/29848733/pexels-photo-29848733.jpeg?auto=compress&cs=tinysrgb&w=600",
             "created_at": datetime.utcnow().isoformat(),
             "updated_at": datetime.utcnow().isoformat()
         },
@@ -82,7 +82,7 @@ async def seed_database():
             "description": "Compact 2-plate gas stove perfect for small kitchens.",
             "price": 850.00,
             "stock": 25,
-            "image_url": "https://images.unsplash.com/photo-1607324772107-8ad6740ca195?w=400&q=80",
+            "image_url": "https://images.unsplash.com/photo-1607324772107-8ad6740ca195?w=600&q=80",
             "created_at": datetime.utcnow().isoformat(),
             "updated_at": datetime.utcnow().isoformat()
         },
@@ -93,7 +93,7 @@ async def seed_database():
             "description": "Full-size 4-plate gas stove with oven for complete cooking needs.",
             "price": 3500.00,
             "stock": 10,
-            "image_url": "https://images.unsplash.com/photo-1652458316788-90b1c3dfb984?w=400&q=80",
+            "image_url": "https://images.pexels.com/photos/6937450/pexels-photo-6937450.jpeg?auto=compress&cs=tinysrgb&w=600",
             "created_at": datetime.utcnow().isoformat(),
             "updated_at": datetime.utcnow().isoformat()
         },
@@ -104,7 +104,7 @@ async def seed_database():
             "description": "Portable gas heater for effective room heating during cold weather.",
             "price": 1200.00,
             "stock": 20,
-            "image_url": "https://images.unsplash.com/photo-1766634001776-7daea82912f0?w=400&q=80",
+            "image_url": "https://images.unsplash.com/photo-1766634001776-7daea82912f0?w=600&q=80",
             "created_at": datetime.utcnow().isoformat(),
             "updated_at": datetime.utcnow().isoformat()
         },
@@ -115,7 +115,7 @@ async def seed_database():
             "description": "Dry seasoned firewood perfect for braais and fireplaces.",
             "price": 180.00,
             "stock": 100,
-            "image_url": "https://images.unsplash.com/photo-1614345661083-dc131fd8a798?w=400&q=80",
+            "image_url": "https://images.pexels.com/photos/12470183/pexels-photo-12470183.jpeg?auto=compress&cs=tinysrgb&w=600",
             "created_at": datetime.utcnow().isoformat(),
             "updated_at": datetime.utcnow().isoformat()
         },
@@ -126,7 +126,7 @@ async def seed_database():
             "description": "High-quality charcoal for braais and outdoor cooking.",
             "price": 120.00,
             "stock": 80,
-            "image_url": "https://images.unsplash.com/photo-1614345661083-dc131fd8a798?w=400&q=80",
+            "image_url": "https://images.unsplash.com/photo-1605642963314-37b99368c414?w=600&q=80",
             "created_at": datetime.utcnow().isoformat(),
             "updated_at": datetime.utcnow().isoformat()
         }
