@@ -25,6 +25,7 @@ export function Footer() {
             <ul className="space-y-2 text-sm">
               <li><Link to="/" className="hover:text-mint-green transition-colors">Home</Link></li>
               <li><Link to="/products" className="hover:text-mint-green transition-colors">Products</Link></li>
+              <li><Link to="/services" className="hover:text-mint-green transition-colors">Services</Link></li>
               <li><Link to="/about" className="hover:text-mint-green transition-colors">About Us</Link></li>
               <li><Link to="/contact" className="hover:text-mint-green transition-colors">Contact</Link></li>
             </ul>
@@ -39,11 +40,11 @@ export function Footer() {
               </li>
               <li className="flex items-center space-x-2">
                 <Phone className="h-4 w-4 flex-shrink-0" />
-                <span>+27 11 123 4567</span>
+                <span>+27 78 365 1028</span>
               </li>
               <li className="flex items-center space-x-2">
                 <Mail className="h-4 w-4 flex-shrink-0" />
-                <span>info@glorygas.co.za</span>
+                <span>orders@glorygas.co.za</span>
               </li>
             </ul>
           </div>
@@ -54,7 +55,7 @@ export function Footer() {
               We deliver within a 10KM radius from our premises. Fast and reliable service!
             </p>
             <a 
-              href="https://wa.me/27111234567" 
+              href="https://wa.me/27783651028" 
               target="_blank" 
               rel="noopener noreferrer"
               className="inline-flex items-center space-x-2 bg-forest-green hover:bg-forest-green/90 text-white px-4 py-2 rounded-lg transition-colors"

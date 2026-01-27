@@ -108,14 +108,14 @@ export function ContactPage() {
                       <Phone className="h-5 w-5 text-forest-green mt-1 flex-shrink-0" />
                       <div>
                         <p className="font-medium">Phone</p>
-                        <p className="text-gray-600 text-sm">+27 11 123 4567</p>
+                        <p className="text-gray-600 text-sm">+27 78 365 1028</p>
                       </div>
                     </div>
                     <div className="flex items-start space-x-3">
                       <Mail className="h-5 w-5 text-forest-green mt-1 flex-shrink-0" />
                       <div>
                         <p className="font-medium">Email</p>
-                        <p className="text-gray-600 text-sm">info@glorygas.co.za</p>
+                        <p className="text-gray-600 text-sm">orders@glorygas.co.za</p>
                       </div>
                     </div>
                   </div>
@@ -126,7 +126,7 @@ export function ContactPage() {
                 <CardContent className="p-6">
                   <h3 className="text-xl font-heading font-bold mb-2">Need Immediate Assistance?</h3>
                   <p className="mb-4 text-white/90">Contact us on WhatsApp for instant support and quick quotes!</p>
-                  <a href="https://wa.me/27111234567" target="_blank" rel="noopener noreferrer">
+                  <a href="https://wa.me/27783651028" target="_blank" rel="noopener noreferrer">
                     <Button className="w-full bg-white text-forest-green hover:bg-white/90" data-testid="contact-whatsapp-button">
                       <MessageCircle className="mr-2 h-4 w-4" />
                       Chat on WhatsApp
