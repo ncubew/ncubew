@@ -74,6 +74,9 @@ export function Header({ cartItemsCount = 0 }) {
               <Link to="/products" onClick={() => setMobileMenuOpen(false)}>
                 <Button variant="ghost" className="w-full justify-start">Products</Button>
               </Link>
+              <Link to="/services" onClick={() => setMobileMenuOpen(false)}>
+                <Button variant="ghost" className="w-full justify-start">Services</Button>
+              </Link>
               <Link to="/about" onClick={() => setMobileMenuOpen(false)}>
                 <Button variant="ghost" className="w-full justify-start">About</Button>
               </Link>
