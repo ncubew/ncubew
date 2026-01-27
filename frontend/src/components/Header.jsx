@@ -32,6 +32,9 @@ export function Header({ cartItemsCount = 0 }) {
             <Link to="/products">
               <Button variant="ghost" data-testid="nav-products">Products</Button>
             </Link>
+            <Link to="/services">
+              <Button variant="ghost" data-testid="nav-services">Services</Button>
+            </Link>
             <Link to="/about">
               <Button variant="ghost" data-testid="nav-about">About</Button>
             </Link>
