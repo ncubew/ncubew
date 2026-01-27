@@ -28,6 +28,9 @@ export function Header({ cartItemsCount = 0 }) {
             <Link to="/services">
               <Button variant="ghost" data-testid="nav-services">Services</Button>
             </Link>
+            <Link to="/regulations">
+              <Button variant="ghost" data-testid="nav-regulations">Gas Regulations</Button>
+            </Link>
             <Link to="/about">
               <Button variant="ghost" data-testid="nav-about">About</Button>
             </Link>
@@ -69,6 +72,9 @@ export function Header({ cartItemsCount = 0 }) {
               </Link>
               <Link to="/services" onClick={() => setMobileMenuOpen(false)}>
                 <Button variant="ghost" className="w-full justify-start">Services</Button>
+              </Link>
+              <Link to="/regulations" onClick={() => setMobileMenuOpen(false)}>
+                <Button variant="ghost" className="w-full justify-start">Gas Regulations</Button>
               </Link>
               <Link to="/about" onClick={() => setMobileMenuOpen(false)}>
                 <Button variant="ghost" className="w-full justify-start">About</Button>
