@@ -147,7 +147,7 @@ export function OrderConfirmationPage() {
                 Continue Shopping
               </Button>
             </Link>
-            <a href="https://wa.me/27111234567" target="_blank" rel="noopener noreferrer" className="flex-1">
+            <a href="https://wa.me/27783651028" target="_blank" rel="noopener noreferrer" className="flex-1">
               <Button variant="outline" className="w-full" data-testid="contact-whatsapp-confirmation-button">
                 Contact Us on WhatsApp
               </Button>

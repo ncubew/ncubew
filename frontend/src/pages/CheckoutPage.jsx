@@ -239,7 +239,7 @@ export function CheckoutPage({ cart, onClearCart }) {
                       name="phone"
                       value={formData.phone}
                       onChange={handleInputChange}
-                      placeholder="+27 11 123 4567"
+                      placeholder="+27 78 365 1028"
                       required
                       data-testid="customer-phone-input"
                     />

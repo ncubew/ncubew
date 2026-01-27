@@ -249,7 +249,7 @@ export function HomePage({ featuredProducts, onAddToCart }) {
             Contact us on WhatsApp for quick orders, instant quotes, and same-day delivery within 10KM
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="https://wa.me/27111234567" target="_blank" rel="noopener noreferrer">
+            <a href="https://wa.me/27783651028" target="_blank" rel="noopener noreferrer">
               <Button size="lg" className="bg-white text-forest-green hover:bg-white/90 font-semibold" data-testid="whatsapp-contact-button">
                 <Phone className="mr-2 h-5 w-5" /> Chat on WhatsApp
               </Button>

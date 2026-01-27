@@ -122,7 +122,7 @@ export function ServicesPage() {
                   Request Service Quote
                 </Button>
               </Link>
-              <a href="https://wa.me/27111234567" target="_blank" rel="noopener noreferrer">
+              <a href="https://wa.me/27783651028" target="_blank" rel="noopener noreferrer">
                 <Button size="lg" variant="outline" className="bg-transparent border-white text-white hover:bg-white/10" data-testid="whatsapp-services-button">
                   <Phone className="mr-2 h-5 w-5" /> Call Us Now
                 </Button>
