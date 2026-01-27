@@ -17,6 +17,7 @@ from models import (
 from auth import verify_password, get_password_hash, create_access_token, verify_token
 from utils import is_within_delivery_radius, calculate_distance
 from yoco_service import YocoPaymentService
+from email_service import email_service
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
@@ -116,6 +117,8 @@ async def create_order(order_data: OrderCreate):
     
     total_amount = sum(item.price * item.quantity for item in order_data.items)
     
+    payment_method = getattr(order_data, 'payment_method', 'Cash on Delivery')
+    
     order_doc = {
         "id": str(ObjectId()),
         "customer_id": customer_id,
@@ -126,6 +129,7 @@ async def create_order(order_data: OrderCreate):
         "total_amount": total_amount,
         "delivery_address": order_data.delivery_address.model_dump(),
         "payment_status": "pending",
+        "payment_method": payment_method,
         "order_status": "pending",
         "created_at": datetime.now(timezone.utc).isoformat(),
         "updated_at": datetime.now(timezone.utc).isoformat()
@@ -133,6 +137,14 @@ async def create_order(order_data: OrderCreate):
     
     await db.orders.insert_one(order_doc)
     order_doc.pop('_id', None)
+    
+    # Send email notifications
+    try:
+        email_service.send_order_notification(order_doc)
+        email_service.send_customer_confirmation(order_data.customer.email, order_doc)
+        logger.info(f"Email notifications sent for order {order_doc['id']}")
+    except Exception as e:
+        logger.error(f"Failed to send email notifications: {str(e)}")
     
     order_doc['created_at'] = datetime.fromisoformat(order_doc['created_at'])
     order_doc['updated_at'] = datetime.fromisoformat(order_doc['updated_at'])
