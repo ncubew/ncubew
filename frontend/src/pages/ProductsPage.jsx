@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import axios from 'axios';
 import { ProductCard } from '../components/ProductCard';
 import { SearchBar } from '../components/SearchBar';
@@ -8,6 +9,7 @@ import toast from 'react-hot-toast';
 const API_URL = process.env.REACT_APP_BACKEND_URL + '/api';
 
 export function ProductsPage({ onAddToCart }) {
+  const [searchParams] = useSearchParams();
   const [products, setProducts] = useState([]);
   const [allProducts, setAllProducts] = useState([]);
   const [categories, setCategories] = useState([]);
@@ -19,6 +21,14 @@ export function ProductsPage({ onAddToCart }) {
     fetchProducts();
     fetchCategories();
   }, []);
+
+  useEffect(() => {
+    const categoryParam = searchParams.get('category');
+    if (categoryParam && categories.includes(categoryParam)) {
+      setSelectedCategory(categoryParam);
+      fetchProducts(categoryParam);
+    }
+  }, [searchParams, categories]);
 
   const fetchProducts = async (category = null) => {
     try {
