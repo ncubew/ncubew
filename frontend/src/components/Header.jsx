@@ -1,10 +1,20 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ShoppingCart, Menu, X, Flame } from 'lucide-react';
+import { ShoppingCart, Menu, X, Flame, ChevronDown } from 'lucide-react';
 import { Button } from './ui/button';
 
 export function Header({ cartItemsCount = 0 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
+  const [productsDropdownOpen, setProductsDropdownOpen] = React.useState(false);
+
+  const productCategories = [
+    { name: 'Gas Exchange', path: '/products?category=Gas Exchange' },
+    { name: 'Gas Cylinders (empty)', path: '/products?category=Gas Cylinders' },
+    { name: 'Gas Heaters', path: '/products?category=Heaters' },
+    { name: 'Gas Stoves', path: '/products?category=Stoves' },
+    { name: 'Gas Geysers', path: '/products?category=Gas Geysers' },
+    { name: 'Accessories and Parts', path: '/products?category=Accessories' }
+  ];
 
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-border/50 shadow-sm">
@@ -22,9 +32,47 @@ export function Header({ cartItemsCount = 0 }) {
             <Link to="/">
               <Button variant="ghost" data-testid="nav-home">Home</Button>
             </Link>
-            <Link to="/products">
-              <Button variant="ghost" data-testid="nav-products">Products</Button>
-            </Link>
+            
+            <div 
+              className="relative"
+              onMouseEnter={() => setProductsDropdownOpen(true)}
+              onMouseLeave={() => setProductsDropdownOpen(false)}
+            >
+              <Button 
+                variant="ghost" 
+                className="flex items-center"
+                data-testid="nav-products"
+              >
+                Products <ChevronDown className="ml-1 h-4 w-4" />
+              </Button>
+              
+              {productsDropdownOpen && (
+                <div 
+                  className="absolute top-full left-0 mt-1 w-56 bg-white rounded-lg shadow-lg border border-gray-200 py-2 z-50"
+                  data-testid="products-dropdown"
+                >
+                  {productCategories.map((category, index) => (
+                    <Link
+                      key={index}
+                      to={category.path}
+                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-sage-green/10 hover:text-forest-green transition-colors"
+                      data-testid={`dropdown-${category.name.toLowerCase().replace(/\s+/g, '-')}`}
+                    >
+                      {category.name}
+                    </Link>
+                  ))}
+                  <div className="border-t border-gray-200 my-2"></div>
+                  <Link
+                    to="/products"
+                    className="block px-4 py-2 text-sm text-forest-green font-medium hover:bg-sage-green/10 transition-colors"
+                    data-testid="dropdown-all-products"
+                  >
+                    View All Products
+                  </Link>
+                </div>
+              )}
+            </div>
+
             <Link to="/services">
               <Button variant="ghost" data-testid="nav-services">Services</Button>
             </Link>
@@ -67,9 +115,25 @@ export function Header({ cartItemsCount = 0 }) {
               <Link to="/" onClick={() => setMobileMenuOpen(false)}>
                 <Button variant="ghost" className="w-full justify-start">Home</Button>
               </Link>
-              <Link to="/products" onClick={() => setMobileMenuOpen(false)}>
-                <Button variant="ghost" className="w-full justify-start">Products</Button>
-              </Link>
+              
+              <div className="space-y-1">
+                <Link to="/products" onClick={() => setMobileMenuOpen(false)}>
+                  <Button variant="ghost" className="w-full justify-start font-semibold">Products</Button>
+                </Link>
+                <div className="pl-4 space-y-1">
+                  {productCategories.map((category, index) => (
+                    <Link 
+                      key={index}
+                      to={category.path} 
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="block py-2 px-4 text-sm text-gray-600 hover:text-forest-green hover:bg-sage-green/10 rounded"
+                    >
+                      {category.name}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
               <Link to="/services" onClick={() => setMobileMenuOpen(false)}>
                 <Button variant="ghost" className="w-full justify-start">Services</Button>
               </Link>
