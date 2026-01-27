@@ -84,26 +84,29 @@ export function ProductsPage({ onAddToCart }) {
           <h1 className="text-3xl sm:text-4xl font-heading font-bold text-forest-green mb-4" data-testid="products-page-title">
             Our Products
           </h1>
-          <p className="text-gray-600">
+          <p className="text-gray-600 mb-6">
             Browse our complete range of gas cylinders, stoves, heaters, and accessories
           </p>
+          <SearchBar onSearch={handleSearch} onClear={handleClearSearch} />
         </div>
 
-        <div className="mb-8">
-          <div className="flex flex-wrap gap-2">
-            {categories.map((category) => (
-              <Button
-                key={category}
-                onClick={() => handleCategoryChange(category)}
-                variant={selectedCategory === category ? 'default' : 'outline'}
-                className={selectedCategory === category ? 'bg-forest-green hover:bg-forest-green/90' : ''}
-                data-testid={`category-${category}`}
-              >
-                {category === 'all' ? 'All Products' : category}
-              </Button>
-            ))}
+        {!searchActive && (
+          <div className="mb-8">
+            <div className="flex flex-wrap gap-2">
+              {categories.map((category) => (
+                <Button
+                  key={category}
+                  onClick={() => handleCategoryChange(category)}
+                  variant={selectedCategory === category ? 'default' : 'outline'}
+                  className={selectedCategory === category ? 'bg-forest-green hover:bg-forest-green/90' : ''}
+                  data-testid={`category-${category}`}
+                >
+                  {category === 'all' ? 'All Products' : category}
+                </Button>
+              ))}
+            </div>
           </div>
-        </div>
+        )}
 
         {loading ? (
           <div className="flex justify-center items-center py-20">
