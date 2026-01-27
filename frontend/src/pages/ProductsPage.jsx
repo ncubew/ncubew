@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { ProductCard } from '../components/ProductCard';
+import { SearchBar } from '../components/SearchBar';
 import { Button } from '../components/ui/button';
 import toast from 'react-hot-toast';
 
@@ -8,9 +9,11 @@ const API_URL = process.env.REACT_APP_BACKEND_URL + '/api';
 
 export function ProductsPage({ onAddToCart }) {
   const [products, setProducts] = useState([]);
+  const [allProducts, setAllProducts] = useState([]);
   const [categories, setCategories] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [loading, setLoading] = useState(true);
+  const [searchActive, setSearchActive] = useState(false);
 
   useEffect(() => {
     fetchProducts();
@@ -25,12 +28,34 @@ export function ProductsPage({ onAddToCart }) {
         : `${API_URL}/products`;
       const response = await axios.get(url);
       setProducts(response.data);
+      setAllProducts(response.data);
     } catch (error) {
       console.error('Error fetching products:', error);
       toast.error('Failed to load products');
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleSearch = (searchTerm) => {
+    if (!searchTerm.trim()) {
+      setProducts(allProducts);
+      setSearchActive(false);
+      return;
+    }
+
+    setSearchActive(true);
+    const filtered = allProducts.filter(product =>
+      product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      product.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      product.category.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+    setProducts(filtered);
+  };
+
+  const handleClearSearch = () => {
+    setProducts(allProducts);
+    setSearchActive(false);
   };
 
   const fetchCategories = async () => {
