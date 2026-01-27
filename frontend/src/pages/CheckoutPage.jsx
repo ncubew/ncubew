@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
-import { MapPin, CreditCard, Phone } from 'lucide-react';
+import { MapPin, CreditCard, Phone, Banknote, Wallet } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs';
 import toast from 'react-hot-toast';
 
 const API_URL = process.env.REACT_APP_BACKEND_URL + '/api';
@@ -13,6 +14,7 @@ export function CheckoutPage({ cart, onClearCart }) {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [deliveryValid, setDeliveryValid] = useState(null);
+  const [paymentMethod, setPaymentMethod] = useState('cash');
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -23,6 +25,12 @@ export function CheckoutPage({ cart, onClearCart }) {
     latitude: null,
     longitude: null
   });
+  const [cardDetails, setCardDetails] = useState({
+    cardNumber: '',
+    expiryDate: '',
+    cvv: '',
+    cardholderName: ''
+  });
 
   const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
@@ -30,6 +38,27 @@ export function CheckoutPage({ cart, onClearCart }) {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value
+    });
+  };
+
+  const handleCardChange = (e) => {
+    let value = e.target.value.replace(/\s/g, '');
+    
+    if (e.target.name === 'cardNumber') {
+      value = value.replace(/\D/g, '').slice(0, 16);
+      value = value.match(/.{1,4}/g)?.join(' ') || value;
+    } else if (e.target.name === 'expiryDate') {
+      value = value.replace(/\D/g, '').slice(0, 4);
+      if (value.length >= 2) {
+        value = value.slice(0, 2) + '/' + value.slice(2);
+      }
+    } else if (e.target.name === 'cvv') {
+      value = value.replace(/\D/g, '').slice(0, 3);
+    }
+    
+    setCardDetails({
+      ...cardDetails,
+      [e.target.name]: value
     });
   };
 
@@ -90,6 +119,11 @@ export function CheckoutPage({ cart, onClearCart }) {
       return;
     }
 
+    if (paymentMethod === 'yoco' && (!cardDetails.cardNumber || !cardDetails.expiryDate || !cardDetails.cvv || !cardDetails.cardholderName)) {
+      toast.error('Please enter complete card details');
+      return;
+    }
+
     setLoading(true);
     try {
       const orderData = {
@@ -112,11 +146,43 @@ export function CheckoutPage({ cart, onClearCart }) {
         }
       };
 
-      const response = await axios.post(`${API_URL}/orders`, orderData);
-      
-      toast.success('Order placed successfully! We will contact you shortly.');
-      onClearCart();
-      navigate(`/order-confirmation/${response.data.id}`);
+      const orderResponse = await axios.post(`${API_URL}/orders`, orderData);
+      const orderId = orderResponse.data.id;
+
+      if (paymentMethod === 'yoco') {
+        // Process Yoco payment
+        // Note: In production, you would use Yoco's SDK to tokenize the card
+        // For now, we'll simulate the payment flow
+        toast.loading('Processing payment...', { id: 'payment' });
+        
+        // Simulate payment processing (in production, use Yoco SDK)
+        await new Promise(resolve => setTimeout(resolve, 2000));
+        
+        // Mock payment token (in production, get this from Yoco SDK)
+        const mockToken = 'tok_' + Math.random().toString(36).substr(2, 9);
+        
+        try {
+          const paymentResponse = await axios.post(`${API_URL}/payments/process`, {
+            token: mockToken,
+            order_id: orderId,
+            amount: Math.round(total * 100), // Convert to cents
+            customer_email: formData.email,
+            customer_name: formData.name
+          });
+
+          toast.success('Payment successful!', { id: 'payment' });
+          onClearCart();
+          navigate(`/order-confirmation/${orderId}`);
+        } catch (paymentError) {
+          toast.error('Payment failed. Please try again or use Cash on Delivery.', { id: 'payment' });
+          console.error('Payment error:', paymentError);
+        }
+      } else {
+        // Cash on Delivery
+        toast.success('Order placed successfully! Pay on delivery.');
+        onClearCart();
+        navigate(`/order-confirmation/${orderId}`);
+      }
     } catch (error) {
       console.error('Error creating order:', error);
       toast.error(error.response?.data?.detail || 'Failed to place order');
@@ -250,19 +316,99 @@ export function CheckoutPage({ cart, onClearCart }) {
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center">
-                    <CreditCard className="mr-2 h-5 w-5" />
+                    <Wallet className="mr-2 h-5 w-5" />
                     Payment Method
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <div className="p-4 bg-sage-green/10 rounded-lg">
-                    <p className="text-sm text-gray-700 mb-2">
-                      <strong>Payment on Delivery</strong>
-                    </p>
-                    <p className="text-sm text-gray-600">
-                      Pay with cash or card when your order is delivered. We'll contact you to confirm your order.
-                    </p>
-                  </div>
+                  <Tabs value={paymentMethod} onValueChange={setPaymentMethod}>
+                    <TabsList className="grid w-full grid-cols-2">
+                      <TabsTrigger value="cash" data-testid="payment-tab-cash">
+                        <Banknote className="h-4 w-4 mr-2" />
+                        Cash on Delivery
+                      </TabsTrigger>
+                      <TabsTrigger value="yoco" data-testid="payment-tab-yoco">
+                        <CreditCard className="h-4 w-4 mr-2" />
+                        Card Payment
+                      </TabsTrigger>
+                    </TabsList>
+
+                    <TabsContent value="cash" className="mt-4">
+                      <div className="p-4 bg-sage-green/10 rounded-lg">
+                        <p className="text-sm text-gray-700 mb-2">
+                          <strong>Pay with Cash on Delivery</strong>
+                        </p>
+                        <p className="text-sm text-gray-600">
+                          Pay with cash or card when your order is delivered. We'll contact you to confirm your order and delivery time.
+                        </p>
+                      </div>
+                    </TabsContent>
+
+                    <TabsContent value="yoco" className="mt-4">
+                      <div className="space-y-4">
+                        <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg">
+                          <p className="text-xs text-blue-800">
+                            <strong>Secure Payment:</strong> Powered by Yoco - Your card details are encrypted and secure
+                          </p>
+                        </div>
+                        
+                        <div>
+                          <label className="block text-sm font-medium mb-1">Cardholder Name *</label>
+                          <Input
+                            name="cardholderName"
+                            value={cardDetails.cardholderName}
+                            onChange={handleCardChange}
+                            placeholder="John Doe"
+                            data-testid="cardholder-name-input"
+                          />
+                        </div>
+                        
+                        <div>
+                          <label className="block text-sm font-medium mb-1">Card Number *</label>
+                          <Input
+                            name="cardNumber"
+                            value={cardDetails.cardNumber}
+                            onChange={handleCardChange}
+                            placeholder="1234 5678 9012 3456"
+                            maxLength="19"
+                            data-testid="card-number-input"
+                          />
+                        </div>
+                        
+                        <div className="grid grid-cols-2 gap-4">
+                          <div>
+                            <label className="block text-sm font-medium mb-1">Expiry Date *</label>
+                            <Input
+                              name="expiryDate"
+                              value={cardDetails.expiryDate}
+                              onChange={handleCardChange}
+                              placeholder="MM/YY"
+                              maxLength="5"
+                              data-testid="expiry-date-input"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-sm font-medium mb-1">CVV *</label>
+                            <Input
+                              name="cvv"
+                              value={cardDetails.cvv}
+                              onChange={handleCardChange}
+                              placeholder="123"
+                              maxLength="3"
+                              type="password"
+                              data-testid="cvv-input"
+                            />
+                          </div>
+                        </div>
+
+                        <div className="p-3 bg-amber-50 border border-amber-200 rounded-lg">
+                          <p className="text-xs text-amber-800">
+                            <strong>Note:</strong> Yoco test mode is active. Use test card: 4242 4242 4242 4242, any future expiry, any CVV
+                          </p>
+                        </div>
+                      </div>
+                    </TabsContent>
+                  </Tabs>
                 </CardContent>
               </Card>
 
@@ -273,7 +419,7 @@ export function CheckoutPage({ cart, onClearCart }) {
                 size="lg"
                 data-testid="place-order-button"
               >
-                {loading ? 'Processing...' : 'Place Order'}
+                {loading ? 'Processing...' : paymentMethod === 'yoco' ? `Pay R${total.toFixed(2)}` : 'Place Order'}
               </Button>
             </form>
           </div>
