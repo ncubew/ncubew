@@ -64,35 +64,35 @@ export function ServicesPage() {
   ];
 
   return (
-    <div className=\"min-h-screen bg-sage-green/5 py-8\">
-      <div className=\"container mx-auto px-4 sm:px-6 lg:px-8\">
-        <div className=\"max-w-4xl mx-auto mb-12 text-center\">
-          <h1 className=\"text-3xl sm:text-4xl font-heading font-bold text-forest-green mb-4\" data-testid=\"services-page-title\">
+    <div className="min-h-screen bg-sage-green/5 py-8">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-4xl mx-auto mb-12 text-center">
+          <h1 className="text-3xl sm:text-4xl font-heading font-bold text-forest-green mb-4" data-testid="services-page-title">
             Our Services
           </h1>
-          <p className=\"text-lg text-gray-600\">
+          <p className="text-lg text-gray-600">
             Quality service you can depend on. We are committed to exceptional personal customer care and service excellence.
           </p>
         </div>
 
-        <div className=\"grid grid-cols-1 md:grid-cols-2 gap-8 mb-12\">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
           {services.map((service, index) => {
             const Icon = service.icon;
             return (
-              <Card key={index} className=\"hover-lift\" data-testid={`service-card-${index}`}>
-                <CardContent className=\"p-6\">
-                  <div className=\"flex items-start space-x-4 mb-4\">
-                    <div className=\"bg-forest-green/10 rounded-lg p-3\">
-                      <Icon className=\"h-8 w-8 text-forest-green\" />
+              <Card key={index} className="hover-lift" data-testid={`service-card-${index}`}>
+                <CardContent className="p-6">
+                  <div className="flex items-start space-x-4 mb-4">
+                    <div className="bg-forest-green/10 rounded-lg p-3">
+                      <Icon className="h-8 w-8 text-forest-green" />
                     </div>
-                    <div className=\"flex-1\">
-                      <h3 className=\"text-xl font-heading font-bold text-forest-green mb-2\">
+                    <div className="flex-1">
+                      <h3 className="text-xl font-heading font-bold text-forest-green mb-2">
                         {service.title}
                       </h3>
-                      <p className=\"text-gray-600 mb-4\">
+                      <p className="text-gray-600 mb-4">
                         {service.description}
                       </p>
-                      <ul className=\"space-y-2\">
+                      <ul className="space-y-2">
                         {service.features.map((feature, idx) => (
                           <li key={idx} className="flex items-center text-sm text-gray-600">
                             <span className="text-forest-green mr-2">✓</span>
@@ -108,46 +108,46 @@ export function ServicesPage() {
           })}
         </div>
 
-        <Card className=\"bg-gradient-to-r from-forest-green to-dark-teal text-white mb-8\">
-          <CardContent className=\"p-8 md:p-12 text-center\">
-            <h2 className=\"text-2xl sm:text-3xl font-heading font-bold mb-4\">
+        <Card className="bg-gradient-to-r from-forest-green to-dark-teal text-white mb-8">
+          <CardContent className="p-8 md:p-12 text-center">
+            <h2 className="text-2xl sm:text-3xl font-heading font-bold mb-4">
               Need Professional Gas Services?
             </h2>
-            <p className=\"text-lg mb-6 text-white/90\">
+            <p className="text-lg mb-6 text-white/90">
               Our qualified and certified technicians are ready to help with installations, repairs, and compliance certificates.
             </p>
-            <div className=\"flex flex-col sm:flex-row gap-4 justify-center\">
-              <Link to=\"/contact\">
-                <Button size=\"lg\" className=\"bg-white text-forest-green hover:bg-white/90 font-semibold\" data-testid=\"contact-services-button\">
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Link to="/contact">
+                <Button size="lg" className="bg-white text-forest-green hover:bg-white/90 font-semibold" data-testid="contact-services-button">
                   Request Service Quote
                 </Button>
               </Link>
-              <a href=\"https://wa.me/27111234567\" target=\"_blank\" rel=\"noopener noreferrer\">
-                <Button size=\"lg\" variant=\"outline\" className=\"bg-transparent border-white text-white hover:bg-white/10\" data-testid=\"whatsapp-services-button\">
-                  <Phone className=\"mr-2 h-5 w-5\" /> Call Us Now
+              <a href="https://wa.me/27111234567" target="_blank" rel="noopener noreferrer">
+                <Button size="lg" variant="outline" className="bg-transparent border-white text-white hover:bg-white/10" data-testid="whatsapp-services-button">
+                  <Phone className="mr-2 h-5 w-5" /> Call Us Now
                 </Button>
               </a>
             </div>
           </CardContent>
         </Card>
 
-        <div className=\"grid grid-cols-1 md:grid-cols-3 gap-6\">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <Card>
-            <CardContent className=\"p-6 text-center\">
-              <div className=\"text-4xl font-bold text-forest-green mb-2\">100%</div>
-              <p className=\"text-sm text-gray-600\">Qualified Installers</p>
+            <CardContent className="p-6 text-center">
+              <div className="text-4xl font-bold text-forest-green mb-2">100%</div>
+              <p className="text-sm text-gray-600">Qualified Installers</p>
             </CardContent>
           </Card>
           <Card>
-            <CardContent className=\"p-6 text-center\">
-              <div className=\"text-4xl font-bold text-forest-green mb-2\">100%</div>
-              <p className=\"text-sm text-gray-600\">Quality Guarantee</p>
+            <CardContent className="p-6 text-center">
+              <div className="text-4xl font-bold text-forest-green mb-2">100%</div>
+              <p className="text-sm text-gray-600">Quality Guarantee</p>
             </CardContent>
           </Card>
           <Card>
-            <CardContent className=\"p-6 text-center\">
-              <div className=\"text-4xl font-bold text-forest-green mb-2\">100%</div>
-              <p className=\"text-sm text-gray-600\">Customer Satisfaction</p>
+            <CardContent className="p-6 text-center">
+              <div className="text-4xl font-bold text-forest-green mb-2">100%</div>
+              <p className="text-sm text-gray-600">Customer Satisfaction</p>
             </CardContent>
           </Card>
         </div>
