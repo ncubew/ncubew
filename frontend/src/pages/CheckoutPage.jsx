@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
-import { MapPin, CreditCard, Phone, Banknote, Wallet } from 'lucide-react';
+import { MapPin, CreditCard, Phone, Banknote, Wallet, Building2 } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
@@ -143,29 +143,23 @@ export function CheckoutPage({ cart, onClearCart }) {
           postal_code: formData.postal_code,
           latitude: formData.latitude,
           longitude: formData.longitude
-        }
+        },
+        payment_method: paymentMethod === 'cash' ? 'Cash on Delivery' : paymentMethod === 'yoco' ? 'Card Payment (Yoco)' : 'Bank Transfer'
       };
 
       const orderResponse = await axios.post(`${API_URL}/orders`, orderData);
       const orderId = orderResponse.data.id;
 
       if (paymentMethod === 'yoco') {
-        // Process Yoco payment
-        // Note: In production, you would use Yoco's SDK to tokenize the card
-        // For now, we'll simulate the payment flow
         toast.loading('Processing payment...', { id: 'payment' });
-        
-        // Simulate payment processing (in production, use Yoco SDK)
         await new Promise(resolve => setTimeout(resolve, 2000));
-        
-        // Mock payment token (in production, get this from Yoco SDK)
         const mockToken = 'tok_' + Math.random().toString(36).substr(2, 9);
         
         try {
-          const paymentResponse = await axios.post(`${API_URL}/payments/process`, {
+          await axios.post(`${API_URL}/payments/process`, {
             token: mockToken,
             order_id: orderId,
-            amount: Math.round(total * 100), // Convert to cents
+            amount: Math.round(total * 100),
             customer_email: formData.email,
             customer_name: formData.name
           });
@@ -174,11 +168,14 @@ export function CheckoutPage({ cart, onClearCart }) {
           onClearCart();
           navigate(`/order-confirmation/${orderId}`);
         } catch (paymentError) {
-          toast.error('Payment failed. Please try again or use Cash on Delivery.', { id: 'payment' });
+          toast.error('Payment failed. Please try again or use another payment method.', { id: 'payment' });
           console.error('Payment error:', paymentError);
         }
+      } else if (paymentMethod === 'bank') {
+        toast.success('Order placed! Check your email for bank transfer details.');
+        onClearCart();
+        navigate(`/order-confirmation/${orderId}`);
       } else {
-        // Cash on Delivery
         toast.success('Order placed successfully! Pay on delivery.');
         onClearCart();
         navigate(`/order-confirmation/${orderId}`);
@@ -322,21 +319,25 @@ export function CheckoutPage({ cart, onClearCart }) {
                 </CardHeader>
                 <CardContent>
                   <Tabs value={paymentMethod} onValueChange={setPaymentMethod}>
-                    <TabsList className="grid w-full grid-cols-2">
+                    <TabsList className="grid w-full grid-cols-3">
                       <TabsTrigger value="cash" data-testid="payment-tab-cash">
                         <Banknote className="h-4 w-4 mr-2" />
-                        Cash on Delivery
+                        Cash
                       </TabsTrigger>
                       <TabsTrigger value="yoco" data-testid="payment-tab-yoco">
                         <CreditCard className="h-4 w-4 mr-2" />
-                        Card Payment
+                        Card
+                      </TabsTrigger>
+                      <TabsTrigger value="bank" data-testid="payment-tab-bank">
+                        <Building2 className="h-4 w-4 mr-2" />
+                        Bank
                       </TabsTrigger>
                     </TabsList>
 
                     <TabsContent value="cash" className="mt-4">
                       <div className="p-4 bg-sage-green/10 rounded-lg">
                         <p className="text-sm text-gray-700 mb-2">
-                          <strong>Pay with Cash on Delivery</strong>
+                          <strong>Cash on Delivery</strong>
                         </p>
                         <p className="text-sm text-gray-600">
                           Pay with cash or card when your order is delivered. We'll contact you to confirm your order and delivery time.
@@ -403,7 +404,53 @@ export function CheckoutPage({ cart, onClearCart }) {
 
                         <div className="p-3 bg-amber-50 border border-amber-200 rounded-lg">
                           <p className="text-xs text-amber-800">
-                            <strong>Note:</strong> Yoco test mode is active. Use test card: 4242 4242 4242 4242, any future expiry, any CVV
+                            <strong>Test Mode:</strong> Card: 4242 4242 4242 4242, Expiry: 12/25, CVV: 123
+                          </p>
+                        </div>
+                      </div>
+                    </TabsContent>
+
+                    <TabsContent value="bank" className="mt-4">
+                      <div className="space-y-4">
+                        <div className="p-4 bg-sage-green/10 rounded-lg border border-forest-green">
+                          <p className="text-sm font-semibold text-forest-green mb-3">Bank Transfer Details</p>
+                          <div className="space-y-2 text-sm">
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Bank:</span>
+                              <span className="font-medium">First National Bank (FNB)</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Account Name:</span>
+                              <span className="font-medium">Glory Gas & Accessories</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Account Number:</span>
+                              <span className="font-mono font-medium">62847195302</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Branch Code:</span>
+                              <span className="font-mono font-medium">250655</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Account Type:</span>
+                              <span className="font-medium">Business Cheque</span>
+                            </div>
+                            <div className="flex justify-between border-t pt-2 mt-2">
+                              <span className="text-gray-600">Amount to Transfer:</span>
+                              <span className="font-bold text-lg text-forest-green">R{total.toFixed(2)}</span>
+                            </div>
+                          </div>
+                        </div>
+                        
+                        <div className="p-3 bg-amber-50 border border-amber-200 rounded-lg">
+                          <p className="text-xs text-amber-800">
+                            <strong>Important:</strong> Please use your order number as payment reference. You will receive order details via email at orders@glorygas.co.za
+                          </p>
+                        </div>
+
+                        <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg">
+                          <p className="text-xs text-blue-800">
+                            <strong>Note:</strong> Your order will be processed once payment is confirmed (usually within 24 hours). Please send proof of payment to orders@glorygas.co.za
                           </p>
                         </div>
                       </div>
@@ -419,7 +466,10 @@ export function CheckoutPage({ cart, onClearCart }) {
                 size="lg"
                 data-testid="place-order-button"
               >
-                {loading ? 'Processing...' : paymentMethod === 'yoco' ? `Pay R${total.toFixed(2)}` : 'Place Order'}
+                {loading ? 'Processing...' : 
+                 paymentMethod === 'yoco' ? `Pay R${total.toFixed(2)}` : 
+                 paymentMethod === 'bank' ? 'Place Order & Get Bank Details' :
+                 'Place Order'}
               </Button>
             </form>
           </div>
