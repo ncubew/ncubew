@@ -94,8 +94,8 @@ export function ServicesPage() {
                       </p>
                       <ul className=\"space-y-2\">
                         {service.features.map((feature, idx) => (
-                          <li key={idx} className=\"flex items-center text-sm text-gray-600\">
-                            <span className=\"text-forest-green mr-2\">✓</span>
+                          <li key={idx} className="flex items-center text-sm text-gray-600">
+                            <span className="text-forest-green mr-2">✓</span>
                             {feature}
                           </li>
                         ))}
