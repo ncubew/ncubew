@@ -17,6 +17,7 @@ import { OrderConfirmationPage } from './pages/OrderConfirmationPage';
 import { AdminLogin } from './pages/AdminLogin';
 import { AdminDashboard } from './pages/AdminDashboard';
 import { ServicesPage } from './pages/ServicesPage';
+import { RegulationsPage } from './pages/RegulationsPage';
 
 const API_URL = process.env.REACT_APP_BACKEND_URL + '/api';
 
@@ -133,6 +134,7 @@ function App() {
             <Route path="/about" element={<AboutPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/services" element={<ServicesPage />} />
+            <Route path="/regulations" element={<RegulationsPage />} />
             <Route 
               path="/order-confirmation/:orderId" 
               element={<OrderConfirmationPage />} 
