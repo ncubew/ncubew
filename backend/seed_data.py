@@ -23,7 +23,7 @@ async def seed_database():
             "price": 350.00,
             "stock": 50,
             "size": "9KG",
-            "image_url": "https://images.pexels.com/photos/35382734/pexels-photo-35382734.jpeg?auto=compress&cs=tinysrgb&w=600",
+            "image_url": "https://customer-assets.emergentagent.com/job_glory-energy/artifacts/y738vtgy_9kg%20cylinder.png",
             "created_at": datetime.utcnow().isoformat(),
             "updated_at": datetime.utcnow().isoformat()
         },
@@ -35,7 +35,7 @@ async def seed_database():
             "price": 420.00,
             "stock": 40,
             "size": "12KG",
-            "image_url": "https://images.pexels.com/photos/35382734/pexels-photo-35382734.jpeg?auto=compress&cs=tinysrgb&w=600",
+            "image_url": "https://customer-assets.emergentagent.com/job_glory-energy/artifacts/y738vtgy_9kg%20cylinder.png",
             "created_at": datetime.utcnow().isoformat(),
             "updated_at": datetime.utcnow().isoformat()
         },
@@ -47,7 +47,7 @@ async def seed_database():
             "price": 490.00,
             "stock": 35,
             "size": "14KG",
-            "image_url": "https://images.pexels.com/photos/29848733/pexels-photo-29848733.jpeg?auto=compress&cs=tinysrgb&w=600",
+            "image_url": "https://customer-assets.emergentagent.com/job_glory-energy/artifacts/qm3a22w4_19kg%20cylinder.png",
             "created_at": datetime.utcnow().isoformat(),
             "updated_at": datetime.utcnow().isoformat()
         },
@@ -59,7 +59,7 @@ async def seed_database():
             "price": 650.00,
             "stock": 30,
             "size": "19KG",
-            "image_url": "https://images.pexels.com/photos/29848733/pexels-photo-29848733.jpeg?auto=compress&cs=tinysrgb&w=600",
+            "image_url": "https://customer-assets.emergentagent.com/job_glory-energy/artifacts/qm3a22w4_19kg%20cylinder.png",
             "created_at": datetime.utcnow().isoformat(),
             "updated_at": datetime.utcnow().isoformat()
         },
@@ -71,7 +71,7 @@ async def seed_database():
             "price": 1450.00,
             "stock": 15,
             "size": "48KG",
-            "image_url": "https://images.pexels.com/photos/29848733/pexels-photo-29848733.jpeg?auto=compress&cs=tinysrgb&w=600",
+            "image_url": "https://customer-assets.emergentagent.com/job_glory-energy/artifacts/e14apx0q_48kg%20cylinder.png",
             "created_at": datetime.utcnow().isoformat(),
             "updated_at": datetime.utcnow().isoformat()
         },
