@@ -85,6 +85,7 @@ class Order(BaseModel):
     total_amount: float
     delivery_address: DeliveryAddress
     payment_status: str = "pending"
+    payment_method: Optional[str] = "Cash on Delivery"
     order_status: str = "pending"
     transaction_id: Optional[str] = None
     created_at: datetime = Field(default_factory=datetime.utcnow)
@@ -99,6 +100,7 @@ class OrderCreate(BaseModel):
     customer: CustomerCreate
     items: List[CartItem]
     delivery_address: DeliveryAddress
+    payment_method: Optional[str] = "Cash on Delivery"
 
 class Transaction(BaseModel):
     id: Optional[str] = Field(None, alias="_id")
