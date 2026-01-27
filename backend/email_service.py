@@ -162,7 +162,7 @@ class EmailService:
             <div style="margin-top: 30px; text-align: center; color: #666; font-size: 0.9em;">
                 <p>Glory Gas & Accessories</p>
                 <p>2 Golf Club Terrace, Discovery, Roodepoort, Johannesburg</p>
-                <p>Phone: +27 11 123 4567 | Email: info@glorygas.co.za</p>
+                <p>Phone: +27 78 365 1028 | Email: orders@glorygas.co.za</p>
             </div>
         </body>
         </html>
@@ -223,9 +223,9 @@ class EmailService:
                 
                 <p>If you have any questions, please contact us:</p>
                 <ul>
-                    <li>Phone: +27 11 123 4567</li>
-                    <li>WhatsApp: +27 11 123 4567</li>
-                    <li>Email: info@glorygas.co.za</li>
+                    <li>Phone: +27 78 365 1028</li>
+                    <li>WhatsApp: +27 78 365 1028</li>
+                    <li>Email: orders@glorygas.co.za</li>
                 </ul>
             </div>
             
