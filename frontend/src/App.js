@@ -14,6 +14,9 @@ import { CheckoutPage } from './pages/CheckoutPage';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { OrderConfirmationPage } from './pages/OrderConfirmationPage';
+import { AdminLogin } from './pages/AdminLogin';
+import { AdminDashboard } from './pages/AdminDashboard';
+import { ServicesPage } from './pages/ServicesPage';
 
 const API_URL = process.env.REACT_APP_BACKEND_URL + '/api';
 
@@ -129,10 +132,13 @@ function App() {
             />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/contact" element={<ContactPage />} />
+            <Route path="/services" element={<ServicesPage />} />
             <Route 
               path="/order-confirmation/:orderId" 
               element={<OrderConfirmationPage />} 
             />
+            <Route path="/admin/login" element={<AdminLogin />} />
+            <Route path="/admin/dashboard" element={<AdminDashboard />} />
           </Routes>
         </main>
 
